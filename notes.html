@@ -1,0 +1,84 @@
+<!-- notes.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TabunganKu V3 - Catatan">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/manifest.json">
+  <title>TabunganKu V3 - Catatan</title>
+
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/css/style.css">
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/css/server.css">
+</head>
+
+<body>
+  <div class="admin-shell">
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+    <div class="admin-main">
+      <nav class="navbar admin-navbar navbar-expand bg-white" id="adminNavbar"></nav>
+
+      <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-book" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1" data-i18n="notes">Catatan</p>
+                <h1 class="h3 mb-1" data-i18n="notes_title">Catatan</h1>
+                <p class="text-muted mb-0" data-i18n="notes_desc">Semua catatan Anda.</p>
+              </div>
+            </div>
+            <div class="heading-actions">
+              <button class="btn btn-primary btn-sm" onclick="showAddNoteModal()">
+                <i class="bi bi-plus-lg"></i> <span data-i18n="add_note">Catatan Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <section class="row g-3">
+            <div class="col-12">
+              <div class="panel">
+                <div id="notesContent">
+                  <div class="text-center py-5 text-muted">Loading...</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 id="noteModalTitle"><span data-i18n="note">Catatan</span></h3>
+        <button class="modal-close" onclick="closeModal('noteModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="noteModalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-notification"></div>
+
+  <!-- SCRIPTS -->
+  <script src="./adminhmd-1.0.0/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/main.js"></script>
+  
+  <script src="./adminhmd-1.0.0/assets/js/db.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/ui.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/view.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/app.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/load.js"></script>
+</body>
+
+</html>

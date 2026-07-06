@@ -1,0 +1,1606 @@
+/* ================================================================
+   SERVER.CSS - TABUNGAN KU V3
+   ================================================================ */
+
+/* ================================================================
+   1. MODAL OVERLAY
+   ================================================================ */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.open {
+    display: flex !important;
+}
+
+.modal-box {
+    background: #ffffff;
+    border-radius: 16px;
+    max-width: 520px;
+    width: 92%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 0;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+    border: none;
+    animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ================================================================
+   1.1 MODAL HEADER - WARNA BIRU
+   ================================================================ */
+
+.modal-header {
+    padding: 1.25rem 1.75rem;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    border-bottom: none !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-radius: 16px 16px 0 0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #ffffff !important;
+}
+
+.modal-header h3 i {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.2rem;
+}
+
+.modal-close {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: none !important;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #ffffff !important;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    transition: background 0.2s, transform 0.2s;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: rotate(90deg);
+    color: #ffffff !important;
+}
+
+/* ================================================================
+   1.2 MODAL BODY
+   ================================================================ */
+
+.modal-body {
+    padding: 1.75rem 1.75rem 2rem;
+    background: #ffffff;
+    border-radius: 0 0 16px 16px;
+}
+
+.modal-body .form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #1f2937;
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    background: #ffffff;
+    color: #1f2937;
+    padding: 0.65rem 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    outline: none;
+}
+
+.modal-body .btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.modal-body .btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.modal-body .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+}
+
+.modal-body .btn-outline-secondary {
+    border: 2px solid #e5e7eb !important;
+    color: #1f2937 !important;
+    background: transparent !important;
+}
+
+.modal-body .btn-outline-secondary:hover {
+    background: #f3f4f6 !important;
+    border-color: #dbe4ef !important;
+}
+
+.modal-body .btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+}
+
+.modal-body .btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.45);
+}
+
+/* ================================================================
+   1.3 MODAL - DARK THEME
+   ================================================================ */
+
+html[data-theme="dark"] .modal-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+html[data-theme="dark"] .modal-header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+}
+
+html[data-theme="dark"] .modal-body {
+    background: #1e293b;
+}
+
+html[data-theme="dark"] .modal-body .form-label {
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .modal-body .form-control,
+html[data-theme="dark"] .modal-body .form-select {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .modal-body .form-control:focus,
+html[data-theme="dark"] .modal-body .form-select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+html[data-theme="dark"] .modal-body .btn-outline-secondary {
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .modal-body .btn-outline-secondary:hover {
+    background: #0f172a !important;
+    border-color: #475569 !important;
+}
+
+/* ================================================================
+   1.4 MODAL - RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 575.98px) {
+    .modal-box {
+        max-width: 96%;
+        width: 96%;
+        max-height: 95vh;
+        border-radius: 12px;
+    }
+    .modal-header {
+        padding: 1rem 1.25rem;
+        border-radius: 12px 12px 0 0;
+    }
+    .modal-header h3 {
+        font-size: 1rem;
+    }
+    .modal-body {
+        padding: 1.25rem;
+        border-radius: 0 0 12px 12px;
+    }
+}
+
+@media (max-width: 399.98px) {
+    .modal-header {
+        padding: 0.75rem 1rem;
+    }
+    .modal-header h3 {
+        font-size: 0.9rem;
+    }
+    .modal-body {
+        padding: 0.75rem;
+    }
+}
+
+/* ================================================================
+   1.5 MODAL - SCROLLBAR
+   ================================================================ */
+
+.modal-box::-webkit-scrollbar {
+    width: 5px;
+}
+
+.modal-box::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 0 0 16px 16px;
+}
+
+.modal-box::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 10px;
+}
+
+.modal-box::-webkit-scrollbar-thumb:hover {
+    background: #1d4ed8;
+}
+
+html[data-theme="dark"] .modal-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html[data-theme="dark"] .modal-box::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+}
+
+html[data-theme="dark"] .modal-box::-webkit-scrollbar-thumb:hover {
+    background: #60a5fa;
+}
+
+/* ================================================================
+   2. DROPDOWN PROFILE MENU
+   ================================================================ */
+
+.dropdown-menu {
+    border-radius: 12px !important;
+    box-shadow: var(--admin-shadow-lg, 0 10px 40px rgba(0, 0, 0, 0.1));
+    border: 1px solid var(--admin-border, #dbe4ef);
+    padding: 0.5rem 0;
+}
+
+.dropdown-item {
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--admin-surface-soft, #f3f4f6);
+    color: var(--admin-primary, #2563eb);
+}
+
+.dropdown-divider {
+    margin: 0.25rem 0;
+    border-color: var(--admin-border, #dbe4ef);
+}
+
+/* ================================================================
+   3. FIX LAYOUT DASHBOARD
+   ================================================================ */
+
+section.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+}
+
+section.row>* {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    flex-shrink: 0;
+}
+
+.col-xl-8 {
+    flex: 0 0 66.66666667%;
+    max-width: 66.66666667%;
+}
+
+.col-xl-4 {
+    flex: 0 0 33.33333333%;
+    max-width: 33.33333333%;
+}
+
+.panel.h-100 {
+    height: 100% !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel.h-100 .activity-list {
+    flex: 1;
+}
+
+/* ================================================================
+   4. RESPONSIVE FIX
+   ================================================================ */
+
+.dashboard-content>.container-fluid {
+    overflow-x: hidden;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+.row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.row>* {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+}
+
+/* 4.1 Tablet */
+@media (max-width: 991.98px) {
+    .col-xl-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .col-xl-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .panel.h-100 {
+        height: auto !important;
+    }
+    .metric-card {
+        min-height: 120px;
+        padding: 0.85rem;
+    }
+    .metric-card .metric-value {
+        font-size: 1.5rem;
+    }
+    .metric-card .metric-label {
+        font-size: 0.6rem;
+    }
+    .metric-card .metric-meta {
+        font-size: 0.65rem;
+    }
+    .metric-card .metric-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.7rem;
+    }
+    .page-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+    .heading-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
+    .heading-actions .btn {
+        flex: 1;
+        justify-content: center;
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+    .page-heading-copy .page-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+    .page-heading-copy h1 {
+        font-size: 1.2rem;
+    }
+    .panel {
+        padding: 1rem;
+    }
+    .panel-header .section-title {
+        font-size: 0.9rem;
+    }
+    .panel-header .text-muted {
+        font-size: 0.75rem;
+    }
+    .table {
+        font-size: 0.8rem;
+    }
+    .table thead th {
+        font-size: 0.6rem;
+    }
+    .table .badge {
+        font-size: 0.6rem;
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+/* 4.2 Mobile */
+@media (max-width: 767.98px) {
+    .col-sm-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .metric-card {
+        min-height: 100px;
+        padding: 0.7rem;
+    }
+    .metric-card .metric-value {
+        font-size: 1.2rem;
+        margin-top: 0.2rem;
+    }
+    .metric-card .metric-label {
+        font-size: 0.55rem;
+    }
+    .metric-card .metric-meta {
+        font-size: 0.55rem;
+        margin-top: 0.15rem;
+        gap: 0.15rem;
+    }
+    .metric-card .metric-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 0.6rem;
+    }
+    .panel {
+        padding: 0.75rem;
+    }
+    .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+    }
+    .panel-header .section-title {
+        font-size: 0.85rem;
+        white-space: normal;
+    }
+    .panel-header .text-muted {
+        font-size: 0.7rem;
+    }
+    .panel-header .btn {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+    }
+    .page-heading-copy h1 {
+        font-size: 1.1rem;
+    }
+    .page-heading-copy .eyebrow {
+        font-size: 0.6rem;
+    }
+    .page-heading-copy .text-muted {
+        font-size: 0.7rem;
+    }
+    .heading-actions .btn {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+    }
+    .table {
+        font-size: 0.7rem;
+        min-width: 450px;
+    }
+    .table thead th {
+        font-size: 0.55rem;
+        padding: 0.4rem 0.3rem;
+    }
+    .table tbody td {
+        padding: 0.4rem 0.3rem;
+    }
+    .table .badge {
+        font-size: 0.55rem;
+        padding: 0.15rem 0.3rem;
+    }
+    .table-responsive {
+        margin: 0 -0.5rem;
+        padding: 0 0.5rem;
+    }
+    .admin-navbar {
+        min-height: 56px;
+    }
+    .sidebar-toggle {
+        width: 36px;
+        height: 36px;
+        padding: 6px;
+    }
+    .icon-button {
+        width: 36px;
+        height: 36px;
+        font-size: 0.85rem;
+    }
+    .search-input {
+        max-width: 200px;
+        font-size: 0.8rem;
+        min-height: 36px;
+    }
+    .navbar-actions {
+        gap: 0.3rem;
+    }
+}
+
+/* 4.3 Mobile Kecil */
+@media (max-width: 575.98px) {
+    .dashboard-content>.container-fluid {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    .row>* {
+        padding-left: 0.35rem !important;
+        padding-right: 0.35rem !important;
+    }
+    .col-12.col-sm-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .metric-card {
+        min-height: 80px;
+        padding: 0.5rem;
+    }
+    .metric-card .metric-value {
+        font-size: 1rem;
+        margin-top: 0.1rem;
+    }
+    .metric-card .metric-label {
+        font-size: 0.5rem;
+    }
+    .metric-card .metric-meta {
+        font-size: 0.45rem;
+        margin-top: 0.1rem;
+        gap: 0.1rem;
+    }
+    .metric-card .metric-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 0.5rem;
+    }
+    .panel {
+        padding: 0.5rem;
+        border-radius: 6px;
+    }
+    .panel-header .section-title {
+        font-size: 0.75rem;
+    }
+    .panel-header .text-muted {
+        font-size: 0.6rem;
+    }
+    .panel-header .btn {
+        font-size: 0.6rem;
+        padding: 0.2rem 0.4rem;
+    }
+    .page-heading {
+        gap: 0.4rem;
+        margin-bottom: 0.5rem;
+    }
+    .page-heading-copy {
+        gap: 0.4rem;
+    }
+    .page-heading-copy .page-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 0.7rem;
+    }
+    .page-heading-copy h1 {
+        font-size: 0.95rem;
+    }
+    .page-heading-copy .eyebrow {
+        font-size: 0.5rem;
+    }
+    .page-heading-copy .text-muted {
+        font-size: 0.6rem;
+    }
+    .heading-actions {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    .heading-actions .btn {
+        width: 100%;
+        font-size: 0.6rem;
+        padding: 0.2rem 0.4rem;
+        white-space: normal;
+        word-break: break-word;
+    }
+    .table {
+        font-size: 0.6rem;
+        min-width: 350px;
+    }
+    .table thead th {
+        font-size: 0.45rem;
+        padding: 0.25rem 0.2rem;
+    }
+    .table tbody td {
+        padding: 0.25rem 0.2rem;
+    }
+    .table .badge {
+        font-size: 0.45rem;
+        padding: 0.1rem 0.2rem;
+    }
+    .table-responsive {
+        margin: 0 -0.25rem;
+        padding: 0 0.25rem;
+    }
+    .admin-navbar {
+        min-height: 48px;
+    }
+    .sidebar-toggle {
+        width: 30px;
+        height: 30px;
+        padding: 5px;
+    }
+    .sidebar-toggle span {
+        width: 14px;
+        height: 1.5px;
+    }
+    .icon-button {
+        width: 30px;
+        height: 30px;
+        font-size: 0.75rem;
+    }
+    .search-input {
+        display: none !important;
+    }
+    .navbar-actions {
+        gap: 0.2rem;
+    }
+    .notification-dot {
+        width: 5px;
+        height: 5px;
+        top: 4px;
+        right: 4px;
+    }
+    .profile-name {
+        display: none !important;
+    }
+    .modal-box {
+        max-width: 95%;
+        width: 95%;
+        max-height: 95vh;
+    }
+    .modal-header {
+        padding: 0.6rem 0.75rem;
+    }
+    .modal-header h3 {
+        font-size: 0.85rem;
+    }
+    .modal-close {
+        font-size: 1.2rem;
+        padding: 0.15rem 0.3rem;
+    }
+    .modal-body {
+        padding: 0.75rem;
+    }
+    .modal-body .form-label {
+        font-size: 0.75rem;
+    }
+    .modal-body .form-control,
+    .modal-body .form-select {
+        font-size: 0.8rem;
+        padding: 0.35rem 0.5rem;
+    }
+    .modal-body .btn {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.6rem;
+    }
+    .modal-body .d-flex {
+        flex-direction: column-reverse;
+        gap: 0.4rem !important;
+    }
+    .modal-body .d-flex .btn {
+        width: 100%;
+    }
+    .dropdown-menu {
+        min-width: 160px !important;
+        padding: 0.3rem 0;
+    }
+    .dropdown-item {
+        padding: 0.35rem 0.75rem;
+        font-size: 0.8rem;
+    }
+    .notification-menu {
+        width: min(280px, calc(100vw - 1rem));
+    }
+}
+
+/* 4.4 Sangat Kecil */
+@media (max-width: 399.98px) {
+    .col-12.col-sm-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .metric-card {
+        min-height: 70px;
+        padding: 0.4rem;
+    }
+    .metric-card .metric-value {
+        font-size: 0.9rem;
+    }
+    .metric-card .metric-label {
+        font-size: 0.45rem;
+    }
+    .metric-card .metric-meta {
+        font-size: 0.4rem;
+    }
+    .metric-card .metric-icon {
+        width: 18px;
+        height: 18px;
+        font-size: 0.45rem;
+    }
+    .page-heading-copy h1 {
+        font-size: 0.85rem;
+    }
+    .page-heading-copy .text-muted {
+        font-size: 0.55rem;
+    }
+    .heading-actions .btn {
+        font-size: 0.55rem;
+        padding: 0.15rem 0.3rem;
+    }
+    .table {
+        font-size: 0.55rem;
+        min-width: 300px;
+    }
+    .table thead th {
+        font-size: 0.4rem;
+        padding: 0.2rem 0.15rem;
+    }
+    .table tbody td {
+        padding: 0.2rem 0.15rem;
+    }
+    .table .badge {
+        font-size: 0.4rem;
+        padding: 0.08rem 0.15rem;
+    }
+}
+
+/* ================================================================
+   5. SCROLLBAR STYLING
+   ================================================================ */
+
+.table-responsive::-webkit-scrollbar {
+    height: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: var(--admin-border, #dbe4ef);
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: var(--admin-primary, #2563eb);
+    border-radius: 4px;
+}
+
+@media (max-width: 575.98px) {
+    .table-responsive::-webkit-scrollbar {
+        height: 3px;
+    }
+}
+
+/* ================================================================
+   6. NAVBAR & PROFILE
+   ================================================================ */
+
+.profile-button::after {
+    display: none !important;
+}
+
+#navbarNameDisplay {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--admin-text);
+    margin-left: 0.5rem;
+    padding: 0 0.5rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+    #navbarNameDisplay {
+        font-size: 0.75rem;
+        margin-left: 0.25rem;
+    }
+}
+
+/* ================================================================
+   7. WISHLIST ACTIVITY
+   ================================================================ */
+
+.activity-list {
+    padding: 4px 0;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--admin-border);
+    transition: background 0.2s;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.activity-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.activity-text strong {
+    font-size: 13px;
+    color: var(--admin-text);
+}
+
+.activity-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--admin-muted);
+}
+
+.progress-track {
+    width: 80px;
+    height: 4px;
+    background: var(--admin-border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s ease;
+    background: var(--admin-primary);
+}
+
+html[data-theme="dark"] .activity-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+html[data-theme="dark"] .activity-icon {
+    background: rgba(99, 102, 241, 0.15);
+}
+
+/* ================================================================
+   8. WISHLIST CARDS - DARK MODE
+   ================================================================ */
+
+html[data-theme="dark"] .wishlist-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+html[data-theme="dark"] .wishlist-card .card-body {
+    background: #1e293b !important;
+}
+
+html[data-theme="dark"] .wishlist-card .card-title {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .wishlist-card .badge.bg-primary {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+}
+
+html[data-theme="dark"] .wishlist-card .badge.bg-secondary {
+    background: #334155 !important;
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .wishlist-card small {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .wishlist-card .progress {
+    background: #0f172a !important;
+}
+
+html[data-theme="dark"] .wishlist-card .progress-bar {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa) !important;
+}
+
+html[data-theme="dark"] .wishlist-card .btn-primary {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    border: none !important;
+}
+
+html[data-theme="dark"] .wishlist-card .btn-primary:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+}
+
+html[data-theme="dark"] .wishlist-card .btn-warning {
+    background: #b45309 !important;
+    border: none !important;
+    color: #fef3c7 !important;
+}
+
+html[data-theme="dark"] .wishlist-card .btn-warning:hover {
+    background: #d97706 !important;
+}
+
+html[data-theme="dark"] .wishlist-card .btn-outline-secondary {
+    border-color: #334155 !important;
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .wishlist-card .btn-outline-secondary:hover {
+    background: #0f172a !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .wishlist-card .btn-danger {
+    background: #dc2626 !important;
+    border: none !important;
+}
+
+html[data-theme="dark"] .wishlist-card .btn-danger:hover {
+    background: #ef4444 !important;
+}
+
+html[data-theme="dark"] .wishlist-card .text-muted {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .wishlist-card strong {
+    color: #e2e8f0 !important;
+}
+
+/* ================================================================
+   9. WISHLIST VIEW - FLEX & GRID TOGGLE
+   ================================================================ */
+
+.wishlist-view-grid .wishlist-card-wrapper {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .wishlist-view-grid .wishlist-card-wrapper {
+        width: 50%;
+    }
+}
+
+@media (min-width: 992px) {
+    .wishlist-view-grid .wishlist-card-wrapper {
+        width: 33.33333333%;
+    }
+}
+
+.wishlist-view-flex .wishlist-card-wrapper {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+}
+
+.wishlist-view-flex .wishlist-card {
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 0.75rem 1rem !important;
+}
+
+.wishlist-view-flex .wishlist-card .card-body {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100%;
+    padding: 0.5rem 0 !important;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.wishlist-view-flex .wishlist-card .card-title {
+    margin-bottom: 0 !important;
+    font-size: 0.95rem;
+}
+
+.wishlist-view-flex .wishlist-card .badge {
+    font-size: 0.65rem;
+}
+
+.wishlist-view-flex .wishlist-card .progress {
+    width: 120px;
+    height: 6px;
+}
+
+.wishlist-view-flex .wishlist-card .mt-2 {
+    margin-top: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.wishlist-view-flex .wishlist-card .mt-3 {
+    margin-top: 0 !important;
+}
+
+.wishlist-view-flex .wishlist-card .d-flex.justify-content-between {
+    flex-direction: row !important;
+    align-items: center !important;
+}
+
+.wishlist-view-flex .wishlist-card .mt-3.d-flex.gap-2 {
+    margin-top: 0 !important;
+    flex-wrap: nowrap;
+}
+
+/* ================================================================
+   10. BUTTON GROUP - TOGGLE ACTIVE
+   ================================================================ */
+
+.btn-group .btn-outline-primary.active {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #2563eb !important;
+}
+
+.btn-group .btn-outline-primary {
+    background: transparent;
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-group .btn-outline-primary:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-group .btn-outline-primary {
+    color: #60a5fa;
+    border-color: #3b82f6;
+}
+
+html[data-theme="dark"] .btn-group .btn-outline-primary.active {
+    background: #3b82f6 !important;
+    color: #ffffff !important;
+    border-color: #3b82f6 !important;
+}
+
+html[data-theme="dark"] .btn-group .btn-outline-primary:hover {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+/* ================================================================
+   11. CHART BARS
+   ================================================================ */
+
+.chart-bars {
+    height: 292px;
+    display: flex;
+    align-items: stretch;
+    gap: 2rem;
+    padding: 0.5rem 0.5rem 0;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    overflow: hidden;
+    border: 1px solid var(--admin-border, #e5e7eb);
+    position: relative;
+}
+
+.chart-y-axis-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.5rem 0.5rem 0.5rem 0;
+    width: 75px;
+    flex-shrink: 0;
+    border-right: 2px solid var(--admin-border, #e5e7eb);
+    height: 100%;
+}
+
+.chart-y-axis-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.5rem 0 0.5rem 0.5rem;
+    width: 75px;
+    flex-shrink: 0;
+    border-left: 2px solid var(--admin-border, #e5e7eb);
+    height: 100%;
+}
+
+.y-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--admin-muted, #6b7280);
+    text-align: right;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.chart-y-axis-right .y-label {
+    text-align: left;
+}
+
+.chart-bars-wrapper-horizontal {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    padding: 0.5rem 0.25rem 0;
+    flex: 1;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.chart-column-horizontal {
+    flex: 0 0 60px;
+    min-width: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 0.3rem;
+    color: var(--admin-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.chart-bars-group-horizontal {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    min-height: 30px;
+    position: relative;
+    padding: 0 4px;
+}
+
+.chart-bars-group-horizontal span {
+    flex: 0 0 28px;
+    max-width: 28px;
+    min-height: 3px;
+    border-radius: 4px 4px 2px 2px;
+    transition: height 0.4s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    padding: 2px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-orientation: mixed;
+}
+
+.bar-income-horizontal {
+    background: linear-gradient(180deg, var(--admin-primary), var(--admin-success)) !important;
+}
+
+.bar-expense-horizontal {
+    background: linear-gradient(180deg, #ef4444, #dc2626) !important;
+}
+
+.chart-column-horizontal small {
+    font-size: 0.8rem;
+    color: var(--admin-muted);
+    font-weight: 700;
+}
+
+/* 11.1 Chart Responsive */
+@media (max-width: 575.98px) {
+    .chart-bars {
+        height: 180px;
+        padding: 0.25rem 0.25rem 0;
+        gap: 0.75rem;
+    }
+    .chart-y-axis-left,
+    .chart-y-axis-right {
+        width: 48px;
+        padding: 0.25rem 0.15rem;
+    }
+    .y-label {
+        font-size: 0.45rem;
+    }
+    .chart-column-horizontal {
+        flex: 0 0 38px;
+        min-width: 38px;
+        font-size: 0.5rem;
+        gap: 0.15rem;
+    }
+    .chart-bars-group-horizontal {
+        min-height: 18px;
+        gap: 3px;
+        padding: 0 2px;
+    }
+    .chart-bars-group-horizontal span {
+        flex: 0 0 28px;
+        max-width: 28px;
+    }
+    .chart-column-horizontal small {
+        font-size: 0.45rem;
+    }
+    .bar-label-top {
+        font-size: 0.4rem;
+        min-height: 10px;
+    }
+}
+
+@media (max-width: 399.98px) {
+    .chart-bars {
+        height: 150px;
+        gap: 0.5rem;
+    }
+    .chart-y-axis-left,
+    .chart-y-axis-right {
+        width: 40px;
+        padding: 0.15rem 0.1rem;
+    }
+    .y-label {
+        font-size: 0.4rem;
+    }
+    .chart-column-horizontal {
+        flex: 0 0 32px;
+        min-width: 32px;
+        font-size: 0.4rem;
+    }
+    .chart-bars-group-horizontal {
+        min-height: 14px;
+        gap: 2px;
+        padding: 0 1px;
+    }
+    .chart-bars-group-horizontal span {
+        flex: 0 0 28px;
+        max-width: 28px;
+    }
+    .chart-column-horizontal small {
+        font-size: 0.4rem;
+    }
+    .bar-label-top {
+        font-size: 0.35rem;
+        min-height: 8px;
+    }
+}
+
+/* 11.2 Chart Scrollbar */
+.chart-bars-wrapper-horizontal::-webkit-scrollbar {
+    height: 4px;
+}
+
+.chart-bars-wrapper-horizontal::-webkit-scrollbar-track {
+    background: var(--admin-border, #dbe4ef);
+    border-radius: 4px;
+}
+
+.chart-bars-wrapper-horizontal::-webkit-scrollbar-thumb {
+    background: var(--admin-primary, #2563eb);
+    border-radius: 4px;
+}
+
+.chart-bars-wrapper-horizontal::-webkit-scrollbar-thumb:hover {
+    background: var(--admin-primary-dark, #1d4ed8);
+}
+
+/* 11.3 Chart Dark Mode */
+html[data-theme="dark"] .chart-bars {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%) !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .chart-y-axis-left,
+html[data-theme="dark"] .chart-y-axis-right {
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .y-label {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .chart-column-horizontal small {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .chart-bars-wrapper-horizontal::-webkit-scrollbar-track {
+    background: #1e293b !important;
+}
+
+html[data-theme="dark"] .chart-bars-wrapper-horizontal::-webkit-scrollbar-thumb {
+    background: #475569 !important;
+}
+
+html[data-theme="dark"] .chart-bars-wrapper-horizontal::-webkit-scrollbar-thumb:hover {
+    background: #64748b !important;
+}
+
+/* ================================================================
+   12. TRANSACTION PAGE - CUSTOM STYLES
+   ================================================================ */
+
+.transaction-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bg-success-subtle {
+    background: rgba(16, 185, 129, 0.15) !important;
+}
+
+.bg-danger-subtle {
+    background: rgba(239, 68, 68, 0.15) !important;
+}
+
+.detail-row {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--admin-border, #e5e7eb);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--admin-muted, #6b7280);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.detail-row p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.panel-footer {
+    padding-top: 0.75rem;
+}
+
+/* 12.1 Transaction Dark Mode */
+html[data-theme="dark"] .transaction-icon.bg-success-subtle {
+    background: rgba(16, 185, 129, 0.2) !important;
+}
+
+html[data-theme="dark"] .transaction-icon.bg-danger-subtle {
+    background: rgba(239, 68, 68, 0.2) !important;
+}
+
+html[data-theme="dark"] .detail-row {
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .detail-row label {
+    color: #94a3b8;
+}
+
+/* 12.2 Filter Buttons Active State */
+.btn-group .btn-outline-primary.active {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #2563eb !important;
+}
+
+.btn-group .btn-outline-success.active {
+    background: #16a34a !important;
+    color: #ffffff !important;
+    border-color: #16a34a !important;
+}
+
+.btn-group .btn-outline-danger.active {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+}
+
+html[data-theme="dark"] .btn-group .btn-outline-primary.active {
+    background: #3b82f6 !important;
+}
+
+html[data-theme="dark"] .btn-group .btn-outline-success.active {
+    background: #22c55e !important;
+}
+
+html[data-theme="dark"] .btn-group .btn-outline-danger.active {
+    background: #ef4444 !important;
+}
+
+/* ================================================================
+   PAGINATION - TRANSACTIONS
+   ================================================================ */
+
+.pagination .page-link {
+    color: var(--admin-primary, #2563eb);
+    background: var(--admin-surface, #ffffff);
+    border-color: var(--admin-border, #dbe4ef);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background: var(--admin-primary, #2563eb);
+    color: #ffffff;
+    border-color: var(--admin-primary, #2563eb);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--admin-primary, #2563eb);
+    color: #ffffff;
+    border-color: var(--admin-primary, #2563eb);
+}
+
+.pagination .page-item.disabled .page-link {
+    color: var(--admin-muted, #6b7280);
+    background: var(--admin-surface-soft, #f8fafc);
+    border-color: var(--admin-border, #dbe4ef);
+    cursor: not-allowed;
+}
+
+/* Dark Mode - Pagination */
+html[data-theme="dark"] .pagination .page-link {
+    color: #60a5fa;
+    background: #1e293b;
+    border-color: #334155;
+}
+
+html[data-theme="dark"] .pagination .page-link:hover {
+    background: #3b82f6;
+    color: #ffffff;
+    border-color: #3b82f6;
+}
+
+html[data-theme="dark"] .pagination .page-item.active .page-link {
+    background: #3b82f6;
+    color: #ffffff;
+    border-color: #3b82f6;
+}
+
+html[data-theme="dark"] .pagination .page-item.disabled .page-link {
+    color: #64748b;
+    background: #0f172a;
+    border-color: #334155;
+}
+
+/* Responsive Pagination */
+@media (max-width: 575.98px) {
+    .pagination .page-link {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.7rem;
+    }
+}
+
+/* server.css - Tambahan untuk toast notification */
+.toast-notification {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(0, 0, 0, 0.85);
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 12px;
+    z-index: 99999;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.toast-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.toast-notification.success {
+    background: rgba(16, 185, 129, 0.92);
+}
+
+.toast-notification.error {
+    background: rgba(239, 68, 68, 0.92);
+}
+
+.toast-notification.warning {
+    background: rgba(245, 158, 11, 0.92);
+}
+
+/* Dark mode untuk toast */
+html[data-theme="dark"] .toast-notification {
+    background: rgba(30, 41, 59, 0.95);
+    border: 1px solid #334155;
+}
+
+html[data-theme="dark"] .toast-notification.success {
+    background: rgba(16, 185, 129, 0.3);
+    border-color: #10b981;
+    color: #d1fae5;
+}
+
+html[data-theme="dark"] .toast-notification.error {
+    background: rgba(239, 68, 68, 0.3);
+    border-color: #ef4444;
+    color: #fecaca;
+}
+
+/* Responsive */
+@media (max-width: 575.98px) {
+    .toast-notification {
+        bottom: 16px;
+        padding: 10px 20px;
+        font-size: 0.8rem;
+        max-width: 95vw;
+    }
+}

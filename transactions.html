@@ -1,0 +1,171 @@
+<!-- transactions.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TabunganKu V3 - Transaksi">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/manifest.json">
+  <title>TabunganKu V3 - Transaksi</title>
+
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/css/style.css">
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/css/server.css">
+</head>
+
+<body>
+  <div class="admin-shell">
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+    <div class="admin-main">
+      <nav class="navbar admin-navbar navbar-expand bg-white" id="adminNavbar"></nav>
+
+      <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-list-ul" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1" data-i18n="finance">Keuangan</p>
+                <h1 class="h3 mb-1" data-i18n="transactions">Transaksi</h1>
+                <p class="text-muted mb-0" data-i18n="transactions_desc">Kelola semua transaksi keuanganmu.</p>
+              </div>
+            </div>
+            <div class="heading-actions">
+              <button class="btn btn-primary btn-sm" onclick="showTransactionModal()">
+                <i class="bi bi-plus-lg"></i> <span data-i18n="add_transaction">Tambah Transaksi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SUMMARY CARDS -->
+          <section class="row g-3 mt-1" aria-label="Transaction summary">
+            <div class="col-12 col-sm-4">
+              <article class="metric-card metric-primary">
+                <div class="metric-top">
+                  <span class="metric-label" data-i18n="total_balance">Total Saldo</span>
+                  <span class="metric-icon"><i class="bi bi-wallet2" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="totalBalance">Rp 0</div>
+                <div class="metric-meta">
+                  <span data-i18n="from_all_transactions">dari semua transaksi</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-4">
+              <article class="metric-card metric-success">
+                <div class="metric-top">
+                  <span class="metric-label" data-i18n="income">Pemasukan</span>
+                  <span class="metric-icon"><i class="bi bi-arrow-down-circle" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="totalIncome">Rp 0</div>
+                <div class="metric-meta">
+                  <span data-i18n="total_income">Total Pemasukan</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-sm-4">
+              <article class="metric-card metric-danger">
+                <div class="metric-top">
+                  <span class="metric-label" data-i18n="expense">Pengeluaran</span>
+                  <span class="metric-icon"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i></span>
+                </div>
+                <div class="metric-value" id="totalExpense">Rp 0</div>
+                <div class="metric-meta">
+                  <span data-i18n="total_expense">Total Pengeluaran</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- TRANSACTION TABLE -->
+          <section class="panel mt-3">
+            <div class="panel-header">
+              <div>
+                <h2 class="h5 mb-1 section-title">
+                  <i class="bi bi-table" aria-hidden="true"></i>
+                  <span data-i18n="transaction_list">Daftar Transaksi</span>
+                </h2>
+                <p class="text-muted mb-0" data-i18n="transaction_list_desc">Semua riwayat transaksi.</p>
+              </div>
+              <div class="d-flex gap-2 align-items-center flex-wrap">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Filter transaksi">
+                  <button class="btn btn-outline-primary active" data-filter="all" onclick="filterTransactions('all')"><span data-i18n="all">Semua</span></button>
+                  <button class="btn btn-outline-success" data-filter="income" onclick="filterTransactions('income')"><span data-i18n="income">Pemasukan</span></button>
+                  <button class="btn btn-outline-danger" data-filter="expense" onclick="filterTransactions('expense')"><span data-i18n="expense">Pengeluaran</span></button>
+                </div>
+                <input class="form-control form-control-sm table-search" type="search" 
+                       placeholder="Cari transaksi..." id="searchTransaction" 
+                       oninput="searchTransactions(this.value)" 
+                       style="max-width:200px;" aria-label="Search transactions">
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0" id="transactionTable">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="transaction">Transaksi</th>
+                    <th scope="col" data-i18n="type">Jenis</th>
+                    <th scope="col" data-i18n="date">Tanggal</th>
+                    <th scope="col" data-i18n="status">Status</th>
+                    <th scope="col" class="text-end" data-i18n="amount">Jumlah</th>
+                    <th scope="col" class="text-end" data-i18n="actions">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionTableBody"></tbody>
+              </table>
+            </div>
+            <div class="panel-footer d-flex justify-content-between align-items-center mt-2 pt-2 border-top">
+              <small class="text-muted" id="transactionCount">Menampilkan 0 transaksi</small>
+              <nav aria-label="Transaction pagination">
+                <ul class="pagination pagination-sm mb-0" id="transactionPagination"></ul>
+              </nav>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="transactionModal">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 id="transactionModalTitle"><i class="bi bi-plus-circle" aria-hidden="true"></i> <span data-i18n="add_transaction">Tambah Transaksi</span></h3>
+        <button class="modal-close" onclick="closeModal('transactionModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="transactionModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-box" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 id="detailModalTitle"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="transaction_detail">Detail Transaksi</span></h3>
+        <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-notification"></div>
+
+  <!-- SCRIPTS -->
+  <script src="./adminhmd-1.0.0/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/main.js"></script>
+  
+  <script src="./adminhmd-1.0.0/assets/js/db.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/ui.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/view.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/app.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/load.js"></script>
+</body>
+
+</html>

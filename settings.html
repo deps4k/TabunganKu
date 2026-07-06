@@ -1,0 +1,185 @@
+<!-- settings.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TabunganKu V3 - Pengaturan">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/manifest.json">
+  <title>TabunganKu V3 - Pengaturan</title>
+
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/vendors/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/css/style.css">
+  <link rel="stylesheet" href="./adminhmd-1.0.0/assets/css/server.css">
+</head>
+
+<body>
+  <div class="admin-shell">
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+    <div class="admin-main">
+      <nav class="navbar admin-navbar navbar-expand bg-white" id="adminNavbar"></nav>
+
+      <main class="dashboard-content">
+        <div class="container-fluid px-3 px-lg-4 py-4">
+          <div class="page-heading">
+            <div class="page-heading-copy">
+              <span class="page-icon"><i class="bi bi-gear" aria-hidden="true"></i></span>
+              <div>
+                <p class="eyebrow mb-1" data-i18n="settings">Pengaturan</p>
+                <h1 class="h3 mb-1" data-i18n="settings_title">Pengaturan</h1>
+                <p class="text-muted mb-0" data-i18n="settings_desc">Kelola pengaturan aplikasi, tema, bahasa, dan data.</p>
+              </div>
+            </div>
+          </div>
+
+          <section class="row g-3">
+            <!-- TEMA & BAHASA -->
+            <div class="col-12 col-xl-6">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="h5 mb-1 section-title">
+                      <i class="bi bi-palette" aria-hidden="true"></i>
+                      <span data-i18n="theme_language">Tema & Bahasa</span>
+                    </h2>
+                    <p class="text-muted mb-0" data-i18n="theme_language_desc">Ubah tampilan dan bahasa aplikasi.</p>
+                  </div>
+                </div>
+                <div class="settings-list">
+                  <label class="settings-row" onclick="toggleTheme()">
+                    <span>
+                      <strong><i class="bi bi-moon me-2"></i><span data-i18n="dark_mode">Mode Gelap</span></strong>
+                      <small data-i18n="dark_mode_desc">Aktifkan tema gelap untuk kenyamanan mata.</small>
+                    </span>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="themeToggle" onchange="toggleTheme()">
+                    </div>
+                  </label>
+                  <label class="settings-row">
+                    <span>
+                      <strong><i class="bi bi-globe me-2"></i><span data-i18n="language">Bahasa</span></strong>
+                      <small data-i18n="language_desc">Pilih bahasa aplikasi.</small>
+                    </span>
+                    <select class="form-select form-select-sm" style="width:auto;" id="languageSelect" onchange="changeLanguage(this.value)">
+                      <option value="id">Indonesia</option>
+                      <option value="en">English</option>
+                    </select>
+                  </label>
+                  <label class="settings-row">
+                    <span>
+                      <strong><i class="bi bi-palette me-2"></i><span data-i18n="accent_color">Warna Aksen</span></strong>
+                      <small data-i18n="accent_color_desc">Pilih warna aksen aplikasi.</small>
+                    </span>
+                    <div class="d-flex gap-2">
+                      <div class="color-option" style="background:#6366f1;width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;" onclick="changeAccent('blue')" data-color="blue"></div>
+                      <div class="color-option" style="background:#10b981;width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;" onclick="changeAccent('green')" data-color="green"></div>
+                      <div class="color-option" style="background:#8b5cf6;width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;" onclick="changeAccent('purple')" data-color="purple"></div>
+                      <div class="color-option" style="background:#f59e0b;width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;" onclick="changeAccent('orange')" data-color="orange"></div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- DATA & SINKRONISASI -->
+            <div class="col-12 col-xl-6">
+              <div class="panel h-100">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="h5 mb-1 section-title">
+                      <i class="bi bi-database" aria-hidden="true"></i>
+                      <span data-i18n="data_sync">Data & Sinkronisasi</span>
+                    </h2>
+                    <p class="text-muted mb-0" data-i18n="data_sync_desc">Kelola data dan sinkronisasi dengan Google Sheets.</p>
+                  </div>
+                </div>
+                <div class="settings-list">
+                  <label class="settings-row" onclick="syncToSheets()" style="cursor:pointer;">
+                    <span>
+                      <strong><i class="bi bi-cloud-upload me-2"></i><span data-i18n="sync_now">Sinkronisasi</span></strong>
+                      <small data-i18n="sync_desc">Sinkronkan data ke Google Sheets.</small>
+                    </span>
+                    <span class="badge bg-primary" data-i18n="sync">Sync</span>
+                  </label>
+                  <label class="settings-row" onclick="exportData()" style="cursor:pointer;">
+                    <span>
+                      <strong><i class="bi bi-download me-2"></i><span data-i18n="export_data">Ekspor Data</span></strong>
+                      <small data-i18n="export_desc">Download semua data sebagai JSON.</small>
+                    </span>
+                    <span class="badge bg-success" data-i18n="export">Export</span>
+                  </label>
+                  <label class="settings-row">
+                    <span>
+                      <strong><i class="bi bi-upload me-2"></i><span data-i18n="import_data">Impor Data</span></strong>
+                      <small data-i18n="import_desc">Upload file JSON untuk restore data.</small>
+                    </span>
+                    <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)">
+                    <button class="btn btn-sm btn-outline-primary" onclick="document.getElementById('importFile').click()" data-i18n="import">Import</button>
+                  </label>
+                  <label class="settings-row" onclick="resetAllData()" style="cursor:pointer;">
+                    <span>
+                      <strong><i class="bi bi-trash me-2 text-danger"></i><span data-i18n="reset_all_data">Reset Semua Data</span></strong>
+                      <small data-i18n="reset_desc">Hapus semua data (tidak bisa dibatalkan).</small>
+                    </span>
+                    <span class="badge bg-danger" data-i18n="reset">Reset</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- INFORMASI APLIKASI -->
+            <div class="col-12">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="h5 mb-1 section-title">
+                      <i class="bi bi-info-circle" aria-hidden="true"></i>
+                      <span data-i18n="about_app">Tentang Aplikasi</span>
+                    </h2>
+                    <p class="text-muted mb-0" data-i18n="about_desc">Informasi versi dan teknologi yang digunakan.</p>
+                  </div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="info-list">
+                      <div><span data-i18n="app_name">Nama Aplikasi</span><strong>TabunganKu V3</strong></div>
+                      <div><span data-i18n="version">Versi</span><strong>3.0.0</strong></div>
+                      <div><span data-i18n="status">Status</span><strong><span class="badge bg-success" data-i18n="production_ready">Production Ready</span></strong></div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="info-list">
+                      <div><span data-i18n="database">Database</span><strong>IndexedDB + Google Sheets</strong></div>
+                      <div><span data-i18n="offline_support">Offline Support</span><strong>✅ Yes</strong></div>
+                      <div><span data-i18n="pwa">PWA</span><strong>✅ Yes</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-notification"></div>
+
+  <!-- SCRIPTS -->
+  <script src="./adminhmd-1.0.0/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/main.js"></script>
+  
+  <script src="./adminhmd-1.0.0/assets/js/db.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/ui.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/view.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/app.js"></script>
+  <script src="./adminhmd-1.0.0/assets/js/load.js"></script>
+</body>
+
+</html>
